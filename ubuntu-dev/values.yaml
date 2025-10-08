@@ -1,0 +1,31 @@
+replicaCount: 1
+
+image:
+  repository: ubuntu
+  tag: "22.04"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  className: nginx
+  hosts:
+    - host: ubuntu.local
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: ubuntu-tls
+      hosts:
+        - ubuntu.local
+
+persistence:
+  enabled: true
+  size: 1Gi
+  storageClass: standard
+  accessModes:
+    - ReadWriteOnce
+

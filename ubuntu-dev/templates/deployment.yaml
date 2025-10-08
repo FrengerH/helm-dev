@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "ubuntu-dev.fullname" . }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ include "ubuntu-dev.name" . }}
+  template:
+    metadata:
+      labels:
+        app: {{ include "ubuntu-dev.name" . }}
+    spec:
+      containers:
+        - name: ubuntu
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command: ["/bin/sh", "-c", "sleep infinity"]
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - name: ubuntu-storage
+              mountPath: /data
+      volumes:
+        - name: ubuntu-storage
+          persistentVolumeClaim:
+            claimName: {{ include "ubuntu-dev.fullname" . }}
+

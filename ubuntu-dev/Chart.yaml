@@ -1,0 +1,7 @@
+apiVersion: v2
+name: ubuntu-dev
+description: Minimal Helm chart for running Ubuntu with TLS and PVC
+type: application
+version: 0.1.0
+appVersion: "22.04"
+apiVersion: v2
