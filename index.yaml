@@ -3,12 +3,12 @@ entries:
   ubuntu-dev:
   - apiVersion: v2
     appVersion: "22.04"
-    created: "2025-10-09T13:01:48.540469492+02:00"
+    created: "2025-10-09T13:49:35.220870226+02:00"
     description: Minimal Helm chart for running Ubuntu with TLS and PVC
-    digest: ec965cdbdfc93cd9a7c406a3e161bec6745dfdc02a09978983b996487af0cd3d
+    digest: 661e87eb7b31a44f7f4de6a69aa51c681eb7fba5aaad135fbbfe2ff5faf181be
     name: ubuntu-dev
     type: application
     urls:
     - ubuntu-dev-0.1.0.tgz
     version: 0.1.0
-generated: "2025-10-09T13:01:48.496784625+02:00"
+generated: "2025-10-09T13:49:35.208586086+02:00"
