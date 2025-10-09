@@ -32,8 +32,14 @@ spec:
               echo "root:{{ .Values.ssh.password }}" | chpasswd && \
               {{- end }}
               {{- if .Values.ssh.authorizedKeys }}
-              echo "{{ join "\n" .Values.ssh.authorizedKeys }}" > /root/.ssh/authorized_keys && \
-              chmod 600 /root/.ssh/authorized_keys && \
+              mkdir -p /root/.ssh
+              chmod 700 /root/.ssh
+              cat <<EOF >/root/.ssh/authorized_keys
+              {{- range .Values.ssh.authorizedKeys }}
+              {{ . }}
+              {{- end }}
+              EOF
+              chmod 600 /root/.ssh/authorized_keys
               {{- end }}
               mkdir /var/run/sshd && \
               /usr/sbin/sshd -D
